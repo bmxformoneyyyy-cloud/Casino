@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Free Fun Casino</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #0b1d2a;
+  color: white;
+  text-align: center;
+}
+button {
+  padding: 10px 20px;
+  margin: 10px;
+  font-size: 16px;
+  cursor: pointer;
+}
+.game {
+  border: 2px solid #fff;
+  padding: 15px;
+  margin: 20px;
+  border-radius: 10px;
+}
+.notice {
+  color: yellow;
+  font-size: 14px;
+}
+</style>
+</head>
+<body>
+
+<h1>🎰 Free Fun Casino</h1>
+<p class="notice">For entertainment only. No real money involved.</p>
+
+<h2>🪙 Coins: <span id="coins">100</span></h2>
+
+<!-- SLOT GAME -->
+<div class="game">
+<h2>🎰 Slot Machine</h2>
+<button onclick="slot()">Spin</button>
+<p id="slotResult"></p>
+</div>
+
+<!-- ROULETTE -->
+<div class="game">
+<h2>🎡 Roulette</h2>
+<button onclick="roulette()">Spin Wheel</button>
+<p id="rouletteResult"></p>
+</div>
+
+<!-- BLACKJACK -->
+<div class="game">
+<h2>🃏 Blackjack</h2>
+<button onclick="blackjack()">Draw Card</button>
+<p id="blackjackResult"></p>
+</div>
+
+<script>
+let coins = 100;
+
+function updateCoins(amount) {
+  coins += amount;
+  document.getElementById("coins").textContent = coins;
+}
+
+// SLOT
+function slot() {
+  let symbols = ["🍒","🍋","⭐","🔔"];
+  let a = symbols[Math.floor(Math.random()*4)];
+  let b = symbols[Math.floor(Math.random()*4)];
+  let c = symbols[Math.floor(Math.random()*4)];
+  document.getElementById("slotResult").textContent = a + " " + b + " " + c;
+  if (a === b && b === c) updateCoins(10);
+}
+
+// ROULETTE
+function roulette() {
+  let num = Math.floor(Math.random()*36);
+  document.getElementById("rouletteResult").textContent =
+    "Ball landed on: " + num;
+  if (num === 7) updateCoins(15);
+}
+
+// BLACKJACK (simple)
+function blackjack() {
+  let card = Math.floor(Math.random()*11)+1;
+  document.getElementById("blackjackResult").textContent =
+    "You drew: " + card;
+  if (card === 10) updateCoins(5);
+}
+</script>
+
+</body>
+</html>
